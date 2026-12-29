@@ -95,7 +95,7 @@ function LoginPage() {
 
       <div className="space-y-7 px-8 py-12 sm:px-10">
         <div className="flex flex-col items-center gap-3">
-          <img src={`/logowin365.png`} alt="" className="max-w-[180px]" />
+          <img src="/jeetexchange-logo.png" alt="" className="max-w-[180px]" />
           <div className="text-center">
             <h1 className="font-heading text-2xl font-semibold text-white tracking-wide">
               Welcome Back
