@@ -64,7 +64,7 @@ const Header: React.FC = () => {
       {/* Left Nav */}
       <div className="flex items-center justify-center gap-x-4">
         <Link to="/">
-          <img src={'/logowin365.png'} alt="" className="h-auto max-w-[100px]" />
+          <img src="/jeetexchange-logo.png" alt="" className="h-auto max-w-[100px]" />
         </Link>
       </div>
 
