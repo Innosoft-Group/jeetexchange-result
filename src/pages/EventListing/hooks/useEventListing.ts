@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { debounce } from '@/utils';
 import { DateRange } from '@/components/common/DateRangePicker';
@@ -52,7 +52,7 @@ export const useEventListing = () => {
   const [eventDetails, setEventDetails] = useState<PendingMarketItem>();
 
   // APIs
-  const { data, isLoading, isFetching } = useGetPendingMarketsQuery(
+  const { data, currentData, isLoading, isFetching } = useGetPendingMarketsQuery(
     {
       page,
       limit,
@@ -73,6 +73,7 @@ export const useEventListing = () => {
 
   const {
     data: rollbackData,
+    currentData: rollbackCurrentData,
     isLoading: rollbackLoading,
     isFetching: rollbackFetching,
   } = useGetRollbackMarketsQuery(
@@ -130,6 +131,17 @@ export const useEventListing = () => {
     activeResultTab === 'pending'
       ? data?.pagination?.totalItems || 0
       : rollbackData?.pagination?.totalItems || 0;
+
+  // If the current page no longer exists (e.g. its last item was just settled), go to the last
+  // available page. Uses currentData so a previous page's/filter's response is never considered.
+  const currentPagination = (activeResultTab === 'pending' ? currentData : rollbackCurrentData)
+    ?.pagination;
+
+  useEffect(() => {
+    if (!currentPagination) return;
+    const lastPage = Math.max(1, Math.ceil((currentPagination.totalItems || 0) / limit));
+    if (page > lastPage) setPage(lastPage);
+  }, [currentPagination, page, limit]);
 
   // Debounced search
   const debouncedSearch = useRef(
