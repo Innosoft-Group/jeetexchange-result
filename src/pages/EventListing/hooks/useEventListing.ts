@@ -25,8 +25,8 @@ export type ResultValue = {
 const sportOptions = [
   { label: 'All', value: 'all' },
   { label: 'Cricket', value: 'Cricket' },
-  { label: 'Football', value: 'Soccer' },
-  { label: 'Tennis', value: 'Tennis' },
+  // { label: 'Football', value: 'Soccer' },
+  // { label: 'Tennis', value: 'Tennis' },
 ];
 export type ResultTabType = 'pending' | 'rollback';
 type ResultActionType = 'declare' | 'rollback';
